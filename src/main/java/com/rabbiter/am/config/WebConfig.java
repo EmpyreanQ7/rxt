@@ -38,6 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     /**
      * 配置拦截
+     *
      * 添加JWT认证拦截器，并详细配置拦截规
      * 拦截器配置包括：
      * 1. 需要拦截的路径api/**
