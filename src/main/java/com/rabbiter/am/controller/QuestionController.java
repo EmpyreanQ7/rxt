@@ -22,7 +22,7 @@ public class QuestionController {
      * @param queryQuestionParam
      * @return
      */
-    @GetMapping("/QuestionList")
+    @GetMapping("/List")
     public Result pageQuestion(PageQueryParam queryQuestionParam){
         PageResult<Question> pageResult = questionService.pageQuestion(queryQuestionParam);
         return Result.success(pageResult);
@@ -102,6 +102,7 @@ public class QuestionController {
         questionService.update(question);
         return Result.success();
     }
+
 
 
 }
