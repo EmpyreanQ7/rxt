@@ -38,10 +38,40 @@ public class QuestionServiceImpl implements QuestionService{
         question.setCreatedAt(Timestamp.valueOf(LocalDateTime.now()));
         question.setUpdatedAt(Timestamp.valueOf(LocalDateTime.now()));
         User currentUser = JwtTokenUtils.getCurrentUser();
+        System.out.println(currentUser.getId());
         if(currentUser == null){
             return Result.error("-1","请先登录");
         }
         question.setAskerId(currentUser.getId());
-        return Result.success(questionMapper.add(question));
+
+        questionMapper.add(question);
+        return Result.success();
     }
+
+    @Override
+    public PageResult<User> pageUser(PageQueryParam pageQueryParam) {
+        PageHelper.startPage(pageQueryParam.getPage(),pageQueryParam.getPageSize());
+        List<User> expertList = questionMapper.getExpertList(pageQueryParam);
+        Page<User> page = (Page<User>)  expertList;
+        return new PageResult<User>(page.getTotal(),page.getResult());
+    }
+
+    @Override
+    public List<Question> searchQuestionByUserId(Integer id) {
+        JwtTokenUtils.getCurrentUser();
+        return questionMapper.searchQuestionByUserId(id);
+    }
+
+    @Override
+    public void delete(Integer id) {
+        questionMapper.delete(id);
+    }
+
+    @Override
+    public void update(Question question) {
+        question.setUpdatedAt(Timestamp.valueOf(LocalDateTime.now()));
+         questionMapper.update(question);
+    }
+
+
 }

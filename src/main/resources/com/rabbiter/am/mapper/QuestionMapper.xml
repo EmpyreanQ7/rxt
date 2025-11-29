@@ -4,8 +4,25 @@
     <insert id="add">
         insert into question(asker_id, answer_id, question, answer, create_time, update_time)
         values
-            (#{askerId},#{answer_id},#{question},#{answer},#{create_time},#{update_time})
+            (#{askerId},#{answerId},#{question},#{answer},#{createdAt},#{updatedAt})
     </insert>
+    <update id="update">
+        update question
+        <set>
+            <if test="askerId != null">
+                asker_id = #{askerId},
+            </if>
+            <if test="answerId != null">
+                answer_id = #{answerId},
+            </if>
+            <if test="question != null">
+                question = #{question},
+            </if>
+            <if test="answer != null">
+                answer = #{answer},
+            </if>
+        </set>
+    </update>
     <select id="pageQuestionQuery" resultType="com.rabbiter.am.entity.Question">
         select * from agricultural_market.question
         <where>

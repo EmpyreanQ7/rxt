@@ -64,6 +64,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .excludePathPatterns("/api/email/**") // 发送邮件接口不需要拦
                 .excludePathPatterns("/api/img/**")     // 图片资源接口不需要拦
                 .excludePathPatterns("/api/file/**")
+                .excludePathPatterns("/api/question/**")
                 .excludePathPatterns("/api/doc.html","/api/webjars/**","/api/favicon.ico").excludePathPatterns("/api/checkIn/**");
     }
 }

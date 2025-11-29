@@ -36,12 +36,12 @@ public class Question {
     /**
      * 问题内容
      */
-    private String questionContent;
+    private String question;
     
     /**
      * 回答内容
      */
-    private String answerContent;
+    private String answer;
     
     /**
      * 回答状态
@@ -57,4 +57,6 @@ public class Question {
      * 更新时间
      */
     private Timestamp updatedAt;
+
+
 }

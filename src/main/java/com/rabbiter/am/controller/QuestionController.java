@@ -48,7 +48,60 @@ public class QuestionController {
         return questionService.add(question);
     }
 
+    /**
+     * 分页查询专家列表
+     * @param
+     * @return
+     */
+    @GetMapping("/ExpertList")
+    public Result ExpertList(@RequestBody PageQueryParam  pageQueryParam){
+        PageResult<User> pageResult = questionService.pageUser(pageQueryParam);
+        return Result.success(pageResult);
+    }
 
+    /**
+     * 根据用户id查询个人问题
+     * @param id
+     * @return
+     */
+    @GetMapping("/PersonalQuestion")
+    public Result PersonalQuestion(Integer id){
+        List<Question> pageResult =questionService.searchQuestionByUserId(id);
+        return Result.success(pageResult);
+    }
+
+    /**
+     * 删除问题
+     * @param id
+     * @return
+     */
+    @DeleteMapping("/{id}")
+    public Result delete( @PathVariable  Integer id){
+        questionService.delete(id);
+        return Result.success();
+    }
+
+    /**
+     * 修改问题
+     * @param question
+     * @return
+     */
+    @PutMapping("/update")
+    public Result update(@RequestBody Question question){
+                questionService.update(question);
+                return Result.success();
+    }
+
+    /**
+     * 回复问题
+     * @param question
+     * @return
+     */
+    @PutMapping("/answer")
+    public Result answer(@RequestBody Question question){
+        questionService.update(question);
+        return Result.success();
+    }
 
 
 }
