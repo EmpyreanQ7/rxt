@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.rabbiter.am.mapper.QuestionMapper">
+    <insert id="add">
+        insert into question(asker_id, answer_id, question, answer, create_time, update_time)
+        values
+            (#{askerId},#{answer_id},#{question},#{answer},#{create_time},#{update_time})
+    </insert>
+    <select id="pageQuestionQuery" resultType="com.rabbiter.am.entity.Question">
+        select * from agricultural_market.question
+        <where>
+            <if test="key != null">
+                and question_content like concat('%',#{key},'%')
+            </if>
+        </where>
+    </select>
+</mapper>
