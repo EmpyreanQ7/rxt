@@ -10,15 +10,33 @@
             <if test="status != null">
                 status = #{status},
             </if>
+            <if test="updatedAt != null">
+                updated_at = #{updatedAt},
+            </if>
             <if test="createdAt != null">
-                created_time = #{createdAt},
+                created_at = #{createdAt},
+            </if>
+            <if test="id != null">
+                id = #{id}
+            </if>
+            <if test="requesterId != null">
+                requester_id = #{requesterId}
+            </if>
+            <if test="responderId != null">
+                responder_id = #{responderId}
             </if>
         </set>
     </update>
-    <select id="pageQuestion" resultType="com.rabbiter.am.entity.Reserve">
-        select * from reserve where 1=1
-        <if test="key != null and key != ''">
-            and content like '%${key}%'
-        </if>
+    <select id="pageReserve" resultType="com.rabbiter.am.entity.Reserve">
+        select * from reserve
+        <where>
+            <if test="key != null and key != ''">
+                and content like CONCAT('%', #{key}, '%')
+            </if>
+            <if test="requesterId != null">
+                and (requester_id = #{id} or responder_id = #{id})
+            </if>
+        </where>
     </select>
+
 </mapper>
