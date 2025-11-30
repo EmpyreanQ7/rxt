@@ -12,5 +12,5 @@ public class Comment {
     private Long id;
     private Long articleId;
     private Long userId;
-    private String content;
+    private String comment;
 }
