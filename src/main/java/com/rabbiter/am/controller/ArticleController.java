@@ -2,6 +2,7 @@ package com.rabbiter.am.controller;
 
 import com.rabbiter.am.entity.Article;
 import com.rabbiter.am.common.Result;
+import com.rabbiter.am.entity.Comment;
 import com.rabbiter.am.service.ArticleService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -65,5 +66,38 @@ public class ArticleController {
     @DeleteMapping("/batch")
     public Result<?> deleteBatch(@RequestParam List<Long> ids) {
         return articleService.deleteBatch(ids);
+    }
+
+
+    /**
+     * 添加评论
+     * @param comment
+     * @param articleId
+     * @return
+     */
+    @PostMapping("/context")
+    public Result addComment(@RequestBody Comment comment, Long articleId) {
+        comment.setArticleId(articleId);
+    	return articleService.addComment(comment);
+    }
+
+    /**
+     * 获取文章的评论
+     * @param articleId
+     * @return
+     */
+    @GetMapping("/context")
+    public Result getComments(Long articleId) {
+        return articleService.getComments(articleId);
+    }
+
+    /**
+     * 删除评论
+     * @param commentId
+     * @return
+     */
+    @DeleteMapping("/context")
+    public Result deleteComment(Long commentId) {
+        return articleService.deleteComment(commentId);
     }
 }
