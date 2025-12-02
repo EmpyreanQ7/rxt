@@ -115,7 +115,7 @@ export default {
               if (res.code === "0") {
                 this.$message({
                   message: "登录成功",
-                  type: "success",
+                  type: "success333",
                   duration: 1000,
                   showClose: true
                 })

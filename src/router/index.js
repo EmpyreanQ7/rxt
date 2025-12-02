@@ -79,6 +79,13 @@ const routes = [
     name: 'Order',
     component: () => import('@/views/front/Order.vue')
   },
+//新加融资
+   {
+    path: '/financing', // 银行列表页面的访问路径（语义化命名，和/articles同级）
+    name: 'Financing',
+    component: () => import('@/views/front/Financing.vue') // 对应你写的银行页面组件
+  },
+
   {
     path: '/user-center',
     name: 'UserCenter',
