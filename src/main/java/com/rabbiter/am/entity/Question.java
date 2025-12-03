@@ -58,5 +58,6 @@ public class Question {
      */
     private Timestamp updatedAt;
 
+    private String questionerName;
 
 }

@@ -171,7 +171,7 @@ public class ArticleService {
     }
 
     public Result getComments(Long articleId) {
-        List<Comment> comments = commentMapper.selectList(new QueryWrapper<Comment>().eq("article_id", articleId));
+        List<Comment> comments = commentMapper.getComments(articleId);
         return Result.success(comments);
     }
 

@@ -24,7 +24,7 @@
         </set>
     </update>
     <select id="pageQuestionQuery" resultType="com.rabbiter.am.entity.Question">
-        select * from agricultural_market.question
+        select q.* , u.name as questionerName from agricultural_market.question q left join user u on q.asker_id = u.id
         <where>
             <if test="key != null">
                 and question_content like concat('%',#{key},'%')
