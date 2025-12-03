@@ -54,7 +54,7 @@ public class QuestionController {
      * @return
      */
     @GetMapping("/ExpertList")
-    public Result ExpertList(@RequestBody PageQueryParam  pageQueryParam){
+    public Result ExpertList( PageQueryParam  pageQueryParam){
         PageResult<User> pageResult = questionService.pageUser(pageQueryParam);
         return Result.success(pageResult);
     }
