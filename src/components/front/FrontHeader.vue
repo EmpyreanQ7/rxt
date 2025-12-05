@@ -14,7 +14,7 @@
         <el-menu-item index="/articles" class="nav-item">
             农业资讯
           </el-menu-item>
-          <el-menu-item index="/financing">专家指导</el-menu-item>
+          <el-menu-item index="/expert-guidance">专家指导</el-menu-item>
       </el-menu>
 
       <div class="right-section">

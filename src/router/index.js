@@ -79,13 +79,26 @@ const routes = [
     name: 'Order',
     component: () => import('@/views/front/Order.vue')
   },
-//新加融资
-   {
-    path: '/financing', // 银行列表页面的访问路径（语义化命名，和/articles同级）
-    name: 'Financing',
-    component: () => import('@/views/front/Financing.vue') // 对应你写的银行页面组件
+  {
+    path: '/expert-guidance',
+    name: 'ExpertGuidance', 
+    component: () => import('@/views/front/ExpertGuidance.vue') 
   },
-
+  {
+    path: '/question/:id',
+    name: 'QuestionDetail',
+    component: () => import('@/views/front/QuestionDetail.vue')
+  },
+  {
+  path: '/ask-question',
+  name: 'AskQuestion',
+  component: () => import('@/views/front/AskQuestion.vue')
+  },
+  {
+  path: '/reservation',
+  name: 'Reservation',
+  component: () => import('@/views/front/Reservation.vue')
+  },
   {
     path: '/user-center',
     name: 'UserCenter',
@@ -246,5 +259,5 @@ const originalPush = VueRouter.prototype.push
    VueRouter.prototype.push = function push(location) {
    return originalPush.call(this, location).catch(err => err)
 }
-require("vue-vibe")
+
 export default router;

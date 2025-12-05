@@ -43,6 +43,55 @@
 
         <!-- 文章内容 -->
         <div class="article-content" v-html="article.content"></div>
+<!-- 评论区域 -->
+<!-- 评论区域 -->
+<div class="comments-section" v-if="comments.length > 0 || !commentLoading">
+  <h3 class="comments-title">评论 ({{ comments.length }})</h3>
+  
+  <!-- 添加评论输入框 -->
+  <div class="add-comment">
+    <el-input 
+      type="textarea" 
+      v-model="newComment" 
+      placeholder="请输入您的评论..."
+      :rows="3"
+      maxlength="500"
+      show-word-limit>
+    </el-input>
+    <div class="comment-actions">
+      <el-button 
+        type="primary" 
+        size="small" 
+        @click="submitComment" 
+        :loading="submitting"
+        :disabled="!newComment.trim()">
+        发表评论
+      </el-button>
+    </div>
+  </div>
+  
+  <div class="comments-list" v-loading="commentLoading">
+    <div 
+      v-for="comment in comments" 
+      :key="comment.id" 
+      class="comment-item"
+    >
+      <div class="comment-header">
+        <span class="comment-user">用户ID: {{ comment.userId }}</span>
+      </div>
+      <div class="comment-content">
+        {{ comment.comment }}
+      </div>
+    </div>
+    
+    <el-empty 
+      v-if="!commentLoading && comments.length === 0" 
+      description="暂无评论"
+      :image-size="80"
+    ></el-empty>
+  </div>
+</div>
+<!-- >>>>>>>>>> 结束 <<<<<<<<<< -->
       </div>
 
       <!-- 空状态 -->
@@ -69,11 +118,17 @@ export default {
   data() {
     return {
       loading: false,
-      article: null
+      article: null,
+      comments: [],
+      commentLoading: false,
+      newComment: '', // 新评论内容
+      submitting: false // 提交状态
     }
   },
   created() {
     this.getArticleDetail()
+    this.getComments()
+
   },
   methods: {
     formatTime,
@@ -101,7 +156,68 @@ export default {
       } finally {
         this.loading = false
       }
+    },
+
+  async getComments() {
+  const articleId = this.$route.params.id
+  if (!articleId) return
+  
+  this.commentLoading = true
+  try {
+    const res = await Request.get('/article/context', {
+      params: {
+        articleId: articleId
+      }
+    })
+      if (res.code === '0') {
+        this.comments = res.data
+      } else {
+        this.$message.error(res.msg || '获取评论失败')
+      }
+    } catch (error) {
+      console.error('获取评论失败:', error)
+      this.$message.error('获取评论失败')
+    } finally {
+      this.commentLoading = false
     }
+  },
+  // >>>>>>>>>> 添加以下方法 <<<<<<<<<<
+  async submitComment() {
+    if (!this.newComment.trim()) {
+      this.$message.warning('请输入评论内容');
+      return;
+    }
+    
+    if (!this.article) {
+      this.$message.error('文章信息获取失败');
+      return;
+    }
+    
+    this.submitting = true;
+    try {
+      const res = await Request.post('/article/context', {
+      comment: this.newComment
+    }, {
+      params: {
+        articleId: parseInt(this.$route.params.id)
+      }
+    });
+      
+      if (res.code === '0') {
+        this.$message.success('评论发表成功');
+        this.newComment = ''; // 清空输入框
+        this.getComments(); // 重新获取评论列表
+      } else {
+        this.$message.error(res.msg || '评论发表失败');
+      }
+    } catch (error) {
+      console.error('发表评论失败:', error);
+      this.$message.error('评论发表失败');
+    } finally {
+      this.submitting = false;
+    }
+  }
+  // >>>>>>>>>> 结束 <<<<<<<<<<
   }
 }
 </script>
@@ -362,4 +478,60 @@ export default {
   font-size: 18px;
   margin-top: 3px;
 }
+/* >>>>>>>>>> 添加以下样式 <<<<<<<<<< */
+.comments-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid #ebeef5;
+}
+
+.comments-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #2c3e50;
+  margin: 0 0 24px 0;
+}
+
+.comment-item {
+  background: #f8faf5;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.comment-item:last-child {
+  margin-bottom: 0;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.comment-user {
+  font-size: 14px;
+  color: #909399;
+  font-weight: 500;
+}
+
+.comment-content {
+  font-size: 15px;
+  color: #303133;
+  line-height: 1.6;
+}
+
+.add-comment {
+  margin-bottom: 32px;
+  padding: 20px;
+  background: #f8faf5;
+  border-radius: 8px;
+}
+
+.comment-actions {
+  margin-top: 12px;
+  text-align: right;
+}
+/* >>>>>>>>>> 结束 <<<<<<<<<< */
 </style> 

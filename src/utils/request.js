@@ -1,4 +1,4 @@
-import axios from 'axios.js'
+import axios from 'axios'
 import router from "../router";
 import { Message } from 'element-ui'
 
@@ -174,7 +174,7 @@ function handleErrorResponse(status, e) {
         }
     }
 }
-import 'vue-vibe'
+
 // 重置方法
 request.resetAuth = () => {
     resetErrorFlags();
