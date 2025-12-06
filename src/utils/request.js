@@ -50,7 +50,7 @@ window.onerror = function (message, url, lineNumber) {
     console.error("发生未捕获的错误:", message);
 };
 
-request.interceptors.request.use(
+/*request.interceptors.request.use(
     config => {
         const user = localStorage.getItem('backUser');
         if (user) {
@@ -66,7 +66,28 @@ request.interceptors.request.use(
         console.error('request error:', error);
         return Promise.reject(error);
     }
+);*/
+
+request.interceptors.request.use(
+    config => {
+        // 直接从token位置读取
+        const token = localStorage.getItem('token');
+        if (token) {
+            config.headers['token'] = token;
+        }
+        return config;
+    },
+    error => {
+        console.error('request error:', error);
+        return Promise.reject(error);
+    }
 );
+
+
+
+
+
+
 
 request.interceptors.response.use(
     response => {
