@@ -23,11 +23,17 @@
             </if>
         </set>
     </update>
+    <update id="answer">
+        update question
+        set answer = #{answer},
+        answer_id = #{answerId}
+        where id = #{id}
+    </update>
     <select id="pageQuestionQuery" resultType="com.rabbiter.am.entity.Question">
         select q.* , u.name as questionerName from agricultural_market.question q left join user u on q.asker_id = u.id
         <where>
             <if test="key != null">
-                and question_content like concat('%',#{key},'%')
+                and question like concat('%',#{key},'%')
             </if>
         </where>
     </select>

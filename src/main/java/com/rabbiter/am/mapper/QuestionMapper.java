@@ -5,7 +5,9 @@ import com.rabbiter.am.common.Result;
 import com.rabbiter.am.entity.PageQueryParam;
 import com.rabbiter.am.entity.Question;
 import com.rabbiter.am.entity.User;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.Update;
 
 import java.util.List;
 
@@ -27,4 +29,6 @@ public interface QuestionMapper {
     void delete(Integer id);
 
     void update(Question question);
+
+    void answer(@Param("id") Integer id, @Param("answer") String answer,@Param("answerId") Long answerId);
 }

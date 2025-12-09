@@ -22,4 +22,6 @@ public interface QuestionService {
     void delete(Integer id);
 
     void update(Question question);
+
+    void answer(Integer id, String answer);
 }

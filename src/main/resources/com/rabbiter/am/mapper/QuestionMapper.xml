@@ -23,6 +23,12 @@
             </if>
         </set>
     </update>
+    <update id="answer">
+        update question
+        set answer = #{answer},
+        answer_id = #{answerId}
+        where id = #{id}
+    </update>
     <select id="pageQuestionQuery" resultType="com.rabbiter.am.entity.Question">
         select q.* , u.name as questionerName from agricultural_market.question q left join user u on q.asker_id = u.id
         <where>

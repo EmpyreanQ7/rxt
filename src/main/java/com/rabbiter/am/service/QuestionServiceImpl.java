@@ -70,7 +70,17 @@ public class QuestionServiceImpl implements QuestionService{
     @Override
     public void update(Question question) {
         question.setUpdatedAt(Timestamp.valueOf(LocalDateTime.now()));
+        question.setAnswerId(JwtTokenUtils.getCurrentUser().getId());
          questionMapper.update(question);
+    }
+
+    @Override
+    public void answer(Integer id, String answer) {
+        Long answerId = JwtTokenUtils.getCurrentUser().getId();
+        if(answerId == null){
+            System.out.println("answerId is null");
+        }
+        questionMapper.answer(id,answer,answerId);
     }
 
 

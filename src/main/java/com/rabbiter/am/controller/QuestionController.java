@@ -98,8 +98,8 @@ public class QuestionController {
      * @return
      */
     @PutMapping("/answer")
-    public Result answer(@RequestBody Question question){
-        questionService.update(question);
+    public Result answer(Integer id, String  answer){
+        questionService.answer(id,answer);
         return Result.success();
     }
 
