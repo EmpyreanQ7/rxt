@@ -59,8 +59,6 @@ public class ReserveServiceImpl implements ReserveService{
         Reserve reserve = reserveMapper.getById(id);
         reserve.setStatus(1);
         Long id1 = JwtTokenUtils.getCurrentUser().getId();
-        reserve.setResponderId(id1);
-        reserve.setUpdatedAt(Timestamp.valueOf(LocalDateTime.now()));
-        reserveMapper.update(reserve);
+        reserveMapper.accpet(id,id1);
     }
 }

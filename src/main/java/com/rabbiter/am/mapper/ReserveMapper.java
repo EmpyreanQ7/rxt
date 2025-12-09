@@ -2,10 +2,7 @@ package com.rabbiter.am.mapper;
 
 import com.rabbiter.am.entity.PageQueryParam;
 import com.rabbiter.am.entity.Reserve;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -24,4 +21,7 @@ public interface ReserveMapper {
     Reserve getById(Integer id);
 
     List<Reserve> pageReserve(PageQueryParam pageQueryParam, Long id);
+
+    @Select("update reserve set status = 1, responder_id = #{id1} where id = #{id}")
+    void accpet(@Param("id") Integer id,@Param("id1") Long id1);
 }
