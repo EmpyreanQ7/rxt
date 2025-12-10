@@ -168,6 +168,22 @@ export const setRoutes = () => {
               title: "菜单管理"
             },
           },
+          {
+            path: '/expert-reservation',
+            name: 'ExpertReservation',
+            component: () => import('@/views/ExpertReservation.vue'),
+            meta: {
+              title: "预约管理"
+            },
+          },
+          {
+            path: '/expert-qa',
+            name: 'ExpertQA',
+            component: () => import('@/views/ExpertQA.vue'), // 需要创建此组件
+            meta: {
+              title: "问答管理"
+            },
+          },
         ]
       }
 

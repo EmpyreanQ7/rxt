@@ -13,7 +13,7 @@ import '../assets/iconfont.css';
                 background-color="#fff"
                 text-color="#606266">
 
-                <div v-for="item in userMenuList" :key="item.id">
+                <div v-for="item in displayMenuList" :key="item.id">
                     <div v-if="item.path">
                         <div v-if="!item.pid">
                             <el-menu-item :index="item.path">
@@ -56,6 +56,36 @@ export default {
         this.userInfo = localStorage.getItem("backUser") ? JSON.parse(localStorage.getItem("backUser")) : {};
         console.log("userMenuList:" + userMenuListStr);
     },
+    // 在 Aside.vue 的 export default 中添加 computed 属性
+computed: {
+  displayMenuList() {
+    // 获取当前用户信息
+    const userInfo = localStorage.getItem("backUser") ? JSON.parse(localStorage.getItem("backUser")) : {};
+    
+    // 如果是专家角色，返回专家专用菜单
+    if (userInfo.role === "EXPERT") {
+      return [
+        {
+          id: 999,
+          name: '预约管理',
+          path: '/expert-reservation',
+          icon: 'el-icon-date'
+        },
+        {
+          id: 998,
+          name: '问答管理',
+          path: '/expert-qa',
+          icon: 'el-icon-chat-dot-round'
+        }
+      ];
+    }
+    
+    // 非专家角色使用原有菜单逻辑
+    return this.userMenuList && this.userMenuList.length > 0 
+      ? this.userMenuList 
+      : [];
+  }
+},
     data() {
         return {
           

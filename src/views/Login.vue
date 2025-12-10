@@ -136,7 +136,10 @@ export default {
                     localStorage.setItem("userMenuList", JSON.stringify(res.data.menuList));
                   }
                   setRoutes();
-                  this.$router.push('/showView');
+                if (res.data.role === 'EXPERT') {
+                  this.$router.push('/expert-reservation');
+                } else {
+                  this.$router.push('/showView');}
                 } else {
                   this.$router.push('/');
                 }
