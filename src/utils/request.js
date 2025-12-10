@@ -50,23 +50,21 @@ window.onerror = function (message, url, lineNumber) {
     console.error("发生未捕获的错误:", message);
 };
 
-// request.interceptors.request.use(
-//     config => {
-//         const user = localStorage.getItem('backUser');
-//         if (user) {
-//             try {
-//                 config.headers['token'] = JSON.parse(user).token;
-//             } catch (e) {
-//                 console.error('Token parsing error:', e);
-//             }
-//         }
-//         return config;
-//     },
-//     error => {
-//         console.error('request error:', error);
-//         return Promise.reject(error);
-//     }
-// );
+request.interceptors.request.use(
+    config => {
+        // 直接从token位置读取
+        const token = localStorage.getItem('token');
+        if (token) {
+            config.headers['token'] = token;
+        }
+        return config;
+    },
+    error => {
+        console.error('request error:', error);
+        return Promise.reject(error);
+    }
+);*/
+
 request.interceptors.request.use(
     config => {
         // 直接从token位置读取
@@ -81,6 +79,12 @@ request.interceptors.request.use(
         return Promise.reject(error);
     }
 );
+
+
+
+
+
+
 
 request.interceptors.response.use(
     response => {
