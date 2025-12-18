@@ -1,15 +1,20 @@
 package com.rabbiter.am.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.rabbiter.am.common.Result;
 import com.rabbiter.am.entity.Article;
+import com.rabbiter.am.entity.Comment;
 import com.rabbiter.am.mapper.ArticleMapper;
+import com.rabbiter.am.mapper.CommentMapper;
+import com.rabbiter.am.util.JwtTokenUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.annotation.Resource;
 import java.util.List;
 
 @Service
@@ -21,6 +26,8 @@ public class ArticleService {
 
     @Autowired
     private FileService fileService;
+    @Resource
+    private CommentMapper commentMapper;
 
     public Result<?> createArticle(Article article) {
         try {
@@ -155,5 +162,21 @@ public class ArticleService {
             LOGGER.error("批量删除资讯失败：{}", e.getMessage());
             return Result.error("-1", "批量删除资讯失败：" + e.getMessage());
         }
+    }
+
+    public Result addComment(Comment comment) {
+        comment.setUserId(JwtTokenUtils.getCurrentUser().getId());
+        commentMapper.insert( comment);
+        return Result.success();
+    }
+
+    public Result getComments(Long articleId) {
+        List<Comment> comments = commentMapper.getComments(articleId);
+        return Result.success(comments);
+    }
+
+    public Result deleteComment(Long commentId) {
+        commentMapper.deleteById(commentId);
+        return Result.success();
     }
 }

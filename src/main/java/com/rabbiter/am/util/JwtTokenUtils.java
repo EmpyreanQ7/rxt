@@ -41,10 +41,10 @@ public class JwtTokenUtils {
         try {
             HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
             token = request.getHeader("token");
-            if (StringUtils.isNotBlank(token)) {
+            if (StringUtils.isBlank(token)) {
                 token = request.getParameter("token");
             }
-            if (StringUtils.isBlank(token)) {
+            if (token==null) {
                 LOGGER.error("获取当前登录的token失败，token{}", token);
             }
 
